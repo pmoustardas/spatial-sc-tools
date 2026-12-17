@@ -1,0 +1,23 @@
+# Python bytecode and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Test / tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data and generated outputs (never commit patient/tissue data or large images)
+*.tif
+*.tiff
+*.h5
+*.parquet
+*.zip
+
+# Project folders the example notebooks create next to themselves (data and outputs)
+examples/*project/

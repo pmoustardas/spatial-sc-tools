@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and the paper describing it."
+title: "spatial-sc-tools"
+abstract: >-
+  A Python library that turns cell outlines into a cell-by-gene table with each cell on the
+  tissue image (Visium HD bins, CosMx transcripts): image cropping for tracing in ImageJ,
+  outline cleaning and overlap resolution, counts per cell, and plots on the tissue.
+type: software
+version: 0.1.0
+license: BSD-3-Clause
+repository-code: "https://github.com/pmoustardas/spatial-sc-tools"
+authors:
+  - family-names: Moustardas
+    given-names: Petros
+    email: petros.moustardas@liu.se
+    affiliation: Linköping University
+  - family-names: Kalaiarasan
+    given-names: Harish
+    email: harish.kalaiarasan@liu.se
+    affiliation: Linköping University
+keywords:
+  - spatial transcriptomics
+  - Visium HD
+  - CosMx
+  - single cell
+  - cell segmentation
+  - ImageJ
+contact:
+  - family-names: Moustardas
+    given-names: Petros
+    email: moustardas@gmail.com

@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+# Distribution name (what you `pip install`). Hyphens are fine here.
+# The *import* name comes from the folder: src/spatial_sc_tools -> `import spatial_sc_tools`
+name = "spatial-sc-tools"
+version = "0.1.0"
+description = "Cell-by-gene tables from cell outlines on Visium HD and CosMx data: image cropping for ImageJ, outline cleaning, counts per cell, plots on the tissue"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Petros Moustardas", email = "petros.moustardas@liu.se" },
+    { name = "Petros Moustardas", email = "moustardas@gmail.com" },
+    { name = "Harish Kalaiarasan", email = "harish.kalaiarasan@liu.se" },
+]
+
+dependencies = [
+    # --- Core data structures and analysis ---
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "anndata>=0.10",
+    "scanpy>=1.10",
+    "h5py>=3.0",              # probe set of the Space Ranger matrix (spatial_join)
+
+    # --- Geometry ---
+    "shapely>=2.0,<2.2",      # tested with 2.1
+    "geopandas>=1.0",
+    "networkx>=3.0",          # path finding in subdivide_overlaps
+
+    # --- File I/O ---
+    "tifffile>=2026.1.14",    # first release built for zarr 3 (older ones fail with zarr 3)
+    "zarr>=3",                # lazy, tile-by-tile reading of large TIFFs
+    "imagecodecs",            # needed by tifffile to read/write compressed TIFFs (LZW, JPEG)
+    "pillow>=10.0",
+    "pyarrow>=14",            # needed by pandas.read_parquet (tissue_positions.parquet)
+    "read-roi>=1.6",          # ImageJ ROI .zip reader
+    "roifile>=2024.1",        # ImageJ ROI writer (polygons_to_imagej_rois)
+
+    # --- Plotting and notebook widgets ---
+    "matplotlib>=3.10",       # boxplot(orientation=...)
+    "contourpy>=1.0",         # outlines of CosMx cells from label masks (comes with matplotlib)
+    "ipython>=8",
+    "ipywidgets>=8",
+    "ipympl>=0.9",            # `%matplotlib widget` backend for the interactive tools
+]
+
+[project.urls]
+Repository = "https://github.com/pmoustardas/spatial-sc-tools"
+
+[project.optional-dependencies]
+# Install with:  pip install -e ".[dev]"
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "ipykernel",              # lets VS Code / Jupyter run notebooks in this env
+]
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes (unused imports, undefined names),
+# I: import sorting, B: common bug patterns
+select = ["E", "F", "W", "I", "B"]

@@ -1,0 +1,60 @@
+# Environment for using spatial-sc-tools and running its example notebooks
+#
+# Versions are pinned to those the library was tested with (release 0.1.0): the tests pass and
+# the example notebooks give the published results. Other versions may work but are not tested.
+#
+# Create it (from the folder of this file; conda, or mamba for a faster solve):
+#     conda env create -f environment.yml
+#     conda activate spatial-sc-tools
+# Then install the library into it, from the repository's root folder:
+#     pip install .
+# Update later:   conda env update -f environment.yml --prune   (then pip install . again)
+# Remove:         conda env remove -n spatial-sc-tools
+name: spatial-sc-tools
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.14
+  - pip=26.2.1
+
+  # Core data structures and analysis
+  - numpy=2.5.3
+  - pandas=3.0.6
+  - scipy=1.18.1
+  - anndata=0.13.4
+  - scanpy=1.12.4
+  - h5py=3.16.0
+  - umap-learn=0.5.12         # UMAP (scanpy); with the next two, pinned so that UMAPs are reproduced
+  - pynndescent=0.6.0
+  - numba=0.67.0
+
+  # Geometry
+  - shapely=2.1.2
+  - geopandas=1.2.0
+  - networkx=3.7
+
+  # File I/O
+  - tifffile=2026.9.20
+  - zarr=3.4.0
+  - imagecodecs=2026.8.16    # compressed TIFFs (LZW, JPEG)
+  - pillow=12.3.0
+  - pyarrow=25.0.0           # parquet files (tissue_positions.parquet, CosMx cache)
+
+  # Plotting and interactive widgets
+  - matplotlib=3.11.2
+  - contourpy=1.4.0
+  - ipython=9.17.1
+  - ipywidgets=8.1.9
+  - ipympl=0.10.0            # %matplotlib widget: the cropper, region selector and editor
+
+  # Notebooks (the example notebooks; not needed by the library itself)
+  - jupyterlab=4.7.0
+  - ipykernel=7.4.0
+  - leidenalg=0.12.0         # clustering (sc.tl.leiden)
+  - python-igraph=1.0.0
+  - scikit-learn=1.9.1       # neighbour graph in the gene-program check
+
+  # ImageJ ROI files: from PyPI
+  - pip:
+      - read-roi==1.6.0
+      - roifile==2026.9.22

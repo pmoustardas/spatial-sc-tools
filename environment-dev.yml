@@ -1,0 +1,58 @@
+# Development / test environment for spatial-sc-tools (users: environment.yml)
+# Pinned to the same versions as environment.yml, plus the development tools.
+#
+# Create:   conda env create -f environment-dev.yml
+# Update:   conda env update -f environment-dev.yml --prune
+# Then, from the repository root:
+#           conda activate spatial-sc-tools-dev
+#           pip install -e ".[dev]"
+name: spatial-sc-tools-dev
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.14
+  - pip=26.2.1
+
+  # Core data structures and analysis
+  - numpy=2.5.3
+  - pandas=3.0.6
+  - scipy=1.18.1
+  - anndata=0.13.4
+  - scanpy=1.12.4
+  - h5py=3.16.0
+  - umap-learn=0.5.12         # UMAP (scanpy); with the next two, pinned so that UMAPs are reproduced
+  - pynndescent=0.6.0
+  - numba=0.67.0
+  - leidenalg=0.12.0         # for sc.tl.leiden in analysis notebooks (not used by the package)
+  - python-igraph=1.0.0
+  - scikit-learn=1.9.1       # example notebooks (gene-program check)
+
+  # Geometry
+  - shapely=2.1.2
+  - geopandas=1.2.0
+  - networkx=3.7
+
+  # File I/O
+  - tifffile=2026.9.20
+  - zarr=3.4.0
+  - imagecodecs=2026.8.16
+  - pillow=12.3.0
+  - pyarrow=25.0.0
+
+  # Plotting and notebooks
+  - matplotlib=3.11.2
+  - contourpy=1.4.0
+  - ipython=9.17.1
+  - ipywidgets=8.1.9
+  - ipympl=0.10.0
+  - ipykernel=7.4.0
+  - jupyterlab=4.7.0
+
+  # Development tools
+  - pytest=9.1.1
+  - ruff=0.16.9
+
+  # Not reliably packaged on conda-forge: install from PyPI
+  - pip:
+      - read-roi==1.6.0
+      - roifile==2026.9.22
